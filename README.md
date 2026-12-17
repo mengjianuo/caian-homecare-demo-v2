@@ -22,3 +22,8 @@ npm run dev
 - 求助入口展示联系身边人员、医护人员或当地急救服务的提示，不会实际拨号或发送求助消息。
 
 页面不提供采血操作指导、诊断或临床判断。
+
+## GitHub Pages
+
+在线演示地址为 https://mengjianuo.github.io/caian-homecare-demo-v2/ 。每次推送到 main 后会自动构建和发布。
+
