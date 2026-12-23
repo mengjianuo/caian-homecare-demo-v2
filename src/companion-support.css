@@ -1,0 +1,111 @@
+.care-support {
+  margin-bottom: 16px;
+  padding: clamp(16px, 3.2vw, 27px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.care-support h2 {
+  font-size: clamp(1.25rem, 3.2vw, 1.625rem);
+  margin: 0;
+}
+
+.care-support p {
+  margin: 10px 0 0;
+  line-height: 1.65;
+}
+
+.support-primary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.care-support .support-primary-actions .btn {
+  justify-content: center;
+  min-height: 49px;
+  padding-inline: 5px;
+}
+
+.support-primary-actions .btn svg,
+.support-quiet-actions .btn svg {
+  flex: 0 0 auto;
+}
+
+.support-hospital {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.care-support .support-hospital-action {
+  justify-content: flex-start;
+  min-height: 53px;
+  border: 1px solid #e4c3b9;
+  background: #faede7;
+  color: var(--danger);
+  text-align: left;
+}
+
+.care-support .support-hospital-action:hover { background: #f3ddd4; }
+.care-support .support-hospital-edit { justify-self: end; }
+.care-support .support-appointment-action { justify-content: flex-start; }
+
+.support-hospital-text { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.support-hospital-text small { font-size: .9rem; font-weight: 400; }
+.care-support .support-return { margin: -5px 0 10px -8px; padding-inline: 8px; }
+
+.care-support-quiet {
+  padding-block: clamp(26px, 6vw, 45px);
+  background: var(--soft);
+}
+
+.care-support-quiet p { max-width: 38ch; }
+
+.support-quiet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(24px, 6vw, 45px);
+}
+
+.support-script {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.support-script label { font-weight: 700; }
+
+.support-script textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+  line-height: 1.55;
+  resize: vertical;
+  field-sizing: content;
+  min-height: 5em;
+}
+
+.support-copy-feedback:empty { position: absolute; }
+
+.care-support .support-emergency {
+  margin: 14px 0 16px;
+  padding: 13px;
+  border-left: 4px solid var(--danger);
+  border-radius: 6px;
+  background: #faede7;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+@media (max-width: 355px) {
+  .support-primary-actions .btn svg { display: none; }
+}

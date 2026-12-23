@@ -53,7 +53,7 @@ export function ProfilePage({ onHelp, onClear }: { onHelp: () => void; onClear: 
               <ChevronDown className="support-row-arrow" size={20} aria-hidden="true" />
             </summary>
             <div className="support-disclosure-content">
-              <p>任务、记录和陪伴进度保存在当前浏览器。</p>
+              <p>任务、记录、陪伴进度和医院电话保存在当前浏览器。</p>
               <button type="button" className="support-clear" onClick={() => clearDialog.current?.showModal()}>
                 <Trash2 size={18} aria-hidden="true" /> 清除本机数据
               </button>
@@ -63,7 +63,7 @@ export function ProfilePage({ onHelp, onClear }: { onHelp: () => void; onClear: 
       </section>
       <dialog ref={clearDialog} className="support-clear-dialog" aria-labelledby={titleId} aria-describedby={descriptionId}>
         <header><h2 id={titleId}>清除本机数据？</h2><button type="button" className="support-close" aria-label="关闭" onClick={() => clearDialog.current?.close()}><X size={20} /></button></header>
-        <p id={descriptionId}>此浏览器中的任务、完成记录和陪伴进度会被删除，清除后无法恢复。</p>
+        <p id={descriptionId}>此浏览器中的任务、记录、陪伴进度和医院电话会被删除，清除后无法恢复。</p>
         <div className="support-dialog-actions">
           <button type="button" className="support-cancel" autoFocus onClick={() => clearDialog.current?.close()}>取消</button>
           <button type="button" className="support-confirm" onClick={() => { clearDialog.current?.close(); onClear(); }}>确认清除</button>
@@ -76,7 +76,7 @@ export function ProfilePage({ onHelp, onClear }: { onHelp: () => void; onClear: 
 const questions = [
   { question: "怎么安排采样任务？", answer: "在「任务」点「新建任务」，选好日期和时间后保存。需要变更时，打开任务详情编辑。" },
   { question: "在哪里看完成记录？", answer: "在任务详情里点「标记完成」。已完成的任务在「记录」中查看。" },
-  { question: "怎么联系医护人员？", answer: "在任务详情里保存预约电话。有号码时，点「联系医护人员」并确认，手机会打开拨号应用。也可以在预约短信或单据上找机构电话。" },
+  { question: "怎么给医院打电话？", answer: "在「陪伴」里添加你确认过的医院电话。之后点「打给医院」会打开设备的拨号应用。预约号码也可以单独保存在任务详情里。" },
   { question: "为什么打不开摄像头？", answer: "在浏览器的站点权限里允许使用摄像头，再回到「陪伴」重试。" },
   { question: "摄像头画面会保存吗？", answer: "采安不会录像、保存或上传摄像头画面。离开陪伴页面时摄像头会关闭。" },
 ];

@@ -3,6 +3,8 @@ import { Bell, CalendarDays, CheckCircle2, HeartHandshake, History, House, Phone
 import { CompanionPage } from './Companion';
 import { companionStepLabels, companionStorageKey, readCompanion, saveCompanion } from './companionSession';
 import type { CompanionSession, CompanionStep } from './companionSession';
+import { HospitalContactDialog, hospitalStorageKey, readHospital, saveHospital } from './HospitalContact';
+import type { Hospital } from './HospitalContact';
 import { HelpPage, NotificationsPage, ProfilePage } from './SupportPages';
 import { CalendarTaskDialog, ShareTaskDialog } from './TaskActions';
 import { HomePage, RecordsPage, TaskDetails, TaskForm, TasksPage } from './TaskPages';
@@ -20,7 +22,7 @@ const navItems = [
 ] as const;
 type MainPage = typeof navItems[number]['id'];
 type Page = MainPage | 'help' | 'notifications';
-type Overlay = { type: 'create' } | { type: 'detail' | 'edit' | 'medical-contact' | 'share' | 'calendar'; id: number; returnToDetails?: boolean };
+type Overlay = { type: 'create' | 'hospital-settings' } | { type: 'detail' | 'edit' | 'medical-contact' | 'share' | 'calendar'; id: number; returnToDetails?: boolean };
 
 function pageFromHash(): Page {
   const id = window.location.hash.replace(/^#\/?/, '');
@@ -38,6 +40,7 @@ function Brand() {
 export default function App() {
   const [page, setPage] = useState<Page>(pageFromHash);
   const [tasks, setTasks] = useState(loadTasks);
+  const [hospital, setHospital] = useState(readHospital);
   const [session, setSession] = useState(readCompanion);
   const [resumeAt, setResumeAt] = useState<CompanionStep | undefined>();
   const [overlay, setOverlay] = useState<Overlay | null>(null);
@@ -73,6 +76,9 @@ export default function App() {
       }
       if (event.storageArea === localStorage && (event.key === companionStorageKey || event.key === null)) {
         setSession(readCompanion());
+      }
+      if (event.storageArea === localStorage && (event.key === hospitalStorageKey || event.key === null)) {
+        setHospital(readHospital());
       }
     }
     window.addEventListener('storage', onStorage);
@@ -113,6 +119,7 @@ export default function App() {
   });
   const selected = overlay && 'id' in overlay ? tasks.find((task) => task.id === overlay.id) : undefined;
   const confirmedNumber = phoneHref(selected?.phone);
+  const savedHospitalNumber = phoneHref(hospital?.phone);
   const navPage = page === 'help' ? 'profile' : page;
 
   function closeTaskAction() {
@@ -123,6 +130,20 @@ export default function App() {
   function updateSession(next: CompanionSession | null) {
     setSession(next);
     saveCompanion(next);
+  }
+
+  function updateHospital(next: Hospital | null) {
+    if (!saveHospital(next)) return false;
+    setHospital(next);
+    setToast(next ? '医院电话已保存' : '医院电话已移除');
+    return true;
+  }
+
+  function clearLocalData() {
+    const clearedHospital = saveHospital(null);
+    if (clearedHospital) setHospital(null);
+    updateSession(null);
+    updateTasks([], clearedHospital ? '本机数据已清除' : '浏览器无法移除医院电话，请重试。');
   }
 
   function updateTasks(next: Task[], message: string) {
@@ -204,16 +225,19 @@ export default function App() {
         {page === 'tasks' && <TasksPage tasks={pending} open={showTask} add={add} />}
         {page === 'companion' && <CompanionPage key={sessionTask?.id ?? 'free'} taskTitle={sessionTask?.title} resumeAt={resumeAt}
           bookmark={validSession?.step} onStep={(step) => updateSession({ taskId: sessionTask?.id, step })}
+          hospital={hospital && savedHospitalNumber ? { ...hospital, href: savedHospitalNumber } : undefined}
+          onSetHospital={() => setOverlay({ type: 'hospital-settings' })}
           onMedicalContact={companionContact ? () => showContact(companionContact.id) : undefined}
           onPause={() => leaveCompanion(true)} onEnd={() => leaveCompanion(false)} onVoiceCommand={voiceCommand} />}
         {page === 'records' && <RecordsPage tasks={records} open={showTask} />}
-        {page === 'profile' && <ProfilePage onHelp={() => go('help')} onClear={() => { updateSession(null); updateTasks([], '本机任务和记录已清除'); }} />}
+        {page === 'profile' && <ProfilePage onHelp={() => go('help')} onClear={clearLocalData} />}
         {page === 'help' && <HelpPage onBack={() => go('profile')} />}
         {page === 'notifications' && <NotificationsPage items={reminders} onOpen={showTask} onBack={() => go(returnFromNotifications.current)} />}
       </main>
     </div>
     <nav className="bottom-nav" aria-label="底部导航">{nav}</nav>
     {overlay?.type === 'create' && <TaskForm close={close} save={writeTask} />}
+    {overlay?.type === 'hospital-settings' && <HospitalContactDialog hospital={hospital} close={close} onSave={updateHospital} onRemove={() => updateHospital(null)} />}
     {overlay?.type === 'edit' && selected && <TaskForm task={selected} close={close} save={(fields) => writeTask(fields, selected)} />}
     {overlay?.type === 'detail' && selected && <TaskDetails key={selected.id} task={selected} close={close}
       edit={() => setOverlay({ type: 'edit', id: selected.id })} start={() => openCompanion(selected)} remove={() => removeTask(selected)}

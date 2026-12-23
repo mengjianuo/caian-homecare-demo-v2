@@ -1,0 +1,8 @@
+.hospital-contact-help {
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.hospital-contact-form .hospital-contact-remove {
+  margin-inline-end: auto;
+}

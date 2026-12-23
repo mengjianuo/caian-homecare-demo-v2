@@ -225,7 +225,7 @@ export function VoiceEntry({ onFallback, onCommand, available, contactAvailable 
         {available && <button type="button" className="btn btn-outline" onClick={() => runCommand("pause")}>稍后继续</button>}
         {contactAvailable && <button type="button" className="btn btn-outline" onClick={() => runCommand("contact")}>联系医护人员</button>}
       </div>
-      <button type="button" className="btn btn-text voice-feelings" onClick={() => followUp("feelings")}>选择现在的感受</button>
+      <button type="button" className="btn btn-text voice-feelings" onClick={() => followUp("feelings")}>先陪我缓一下</button>
     </Dialog>}
   </div>;
 }
