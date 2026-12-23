@@ -1,0 +1,40 @@
+.voice-entry-button {
+  width: 100%;
+  min-height: 68px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  text-align: left;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.voice-entry-button:hover { background: var(--soft); }
+
+.voice-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.voice-controls .btn { width: 100%; }
+
+.voice-capability { color: var(--muted); }
+
+.voice-feedback:not(:empty) {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--mint);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.voice-alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.voice-feelings { margin-top: 6px; }

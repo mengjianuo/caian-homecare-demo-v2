@@ -1,0 +1,39 @@
+.home-task-stack { display: grid; gap: 16px; min-width: 0; }
+
+.home-continuation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  text-align: left;
+}
+
+.home-continuation:hover { background: var(--soft); }
+.home-continuation > span:nth-child(2) { display: grid; gap: 1px; overflow-wrap: anywhere; }
+.home-continuation small { color: var(--muted); font-size: .92rem; }
+
+.hero-body > p > span { min-width: 0; }
+.hero-task-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
+.hero-task-actions .hero-action { margin-top: 0; }
+.hero-task-actions .hero-task-secondary { color: #fff; background: var(--primary); border-color: #b1c5b5; }
+.hero-task-secondary:hover { background: var(--primary-hover); }
+.hero-task-secondary:focus-visible { outline-color: #f7ecd5; }
+
+.task-booking-fields { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; }
+.task-booking-fields summary { min-height: 44px; align-content: center; padding: 4px 2px; cursor: pointer; font-weight: 650; }
+.task-booking-fields summary small { color: var(--muted); font-weight: 400; margin-left: 3px; }
+.task-booking-fields[open] summary { margin-bottom: 9px; border-bottom: 1px solid var(--line); }
+.task-reschedule-tip { margin-bottom: 11px; color: var(--muted); }
+
+.task-detail-primary,
+.task-detail-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.task-detail-primary { margin-top: 18px; }
+.task-detail-tools { margin-top: 10px; }
+.task-detail-primary .btn,
+.task-detail-tools .btn { flex: 1 1 auto; }
